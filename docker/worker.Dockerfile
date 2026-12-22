@@ -4,7 +4,9 @@
 # Base fixada por digest de **lista de manifestos** (cobre linux/amd64 e
 # linux/arm64, as duas plataformas publicadas). A tag `python:3.12-alpine`
 # flutua: com ela, duas execucoes do mesmo commit podiam produzir imagens
-# diferentes. Fixar o digest torna o artefato reproduzivel.
+# diferentes. Fixar o digest torna a base reproduzivel; os pacotes do Alpine,
+# atualizados pelo apk upgrade do runtime, seguem as correcoes publicadas ate
+# o dia da montagem.
 #
 # Atualizacao da base: `docker buildx imagetools inspect python:3.12-alpine3.24`
 # devolve o digest novo; troque-o aqui e reconstrua. Ver docs/operations.md.
