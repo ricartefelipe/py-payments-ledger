@@ -45,6 +45,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
+# A base fixada por digest envelhece entre as revisoes: o upgrade traz as
+# correcoes ja publicadas no Alpine 3.24 (krb5, sqlite, busybox e openssl).
+RUN apk upgrade --no-cache
+
 RUN addgroup -S app && adduser -S -G app -H -D app
 
 WORKDIR /app
