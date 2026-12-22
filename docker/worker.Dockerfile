@@ -6,7 +6,7 @@
 # flutua: com ela, duas execucoes do mesmo commit podiam produzir imagens
 # diferentes. Fixar o digest torna o artefato reproduzivel.
 #
-# Atualizacao da base: `docker buildx imagetools inspect python:3.12-alpine`
+# Atualizacao da base: `docker buildx imagetools inspect python:3.12-alpine3.24`
 # devolve o digest novo; troque-o aqui e reconstrua. Ver docs/operations.md.
 #
 # Base escolhida por medicao, com trivy em 2026-10-29, da imagem final:
