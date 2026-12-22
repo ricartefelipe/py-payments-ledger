@@ -348,10 +348,14 @@ dependências (job `security` do workflow `ci`, trivy em modo filesystem,
 `exit-code: 1`) continua como estava, e a publicação segue condicionada à CI
 aprovada do **mesmo SHA** (job `require-ci`).
 
-**Atualização da base.** `docker buildx imagetools inspect python:3.12-alpine`
+**Atualização da base.** `docker buildx imagetools inspect python:3.12-alpine3.24`
 devolve o digest novo da lista de manifestos; troque-o nos dois Dockerfiles,
-reconstrua e re-escaneie. O digest atual é `sha256:5789aa19...` e cobre
-`linux/amd64` e `linux/arm64`, as duas plataformas publicadas.
+reconstrua e re-escaneie. A tag sem a versão do Alpine (`python:3.12-alpine`)
+já aponta para o Alpine 3.25: trocar de linha do Alpine é uma decisão à parte.
+O digest atual é `sha256:c5ba3dee...` (3.12.16 sobre o Alpine 3.24.4) e cobre
+`linux/amd64` e `linux/arm64`, as duas plataformas publicadas. O estágio final
+roda `apk upgrade`, que traz as correções publicadas no Alpine depois do
+digest fixado.
 
 ---
 

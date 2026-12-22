@@ -4,9 +4,11 @@
 # Base fixada por digest de **lista de manifestos** (cobre linux/amd64 e
 # linux/arm64, as duas plataformas publicadas). A tag `python:3.12-alpine`
 # flutua: com ela, duas execucoes do mesmo commit podiam produzir imagens
-# diferentes. Fixar o digest torna o artefato reproduzivel.
+# diferentes. Fixar o digest torna a base reproduzivel; os pacotes do Alpine,
+# atualizados pelo apk upgrade do runtime, seguem as correcoes publicadas ate
+# o dia da montagem.
 #
-# Atualizacao da base: `docker buildx imagetools inspect python:3.12-alpine`
+# Atualizacao da base: `docker buildx imagetools inspect python:3.12-alpine3.24`
 # devolve o digest novo; troque-o aqui e reconstrua. Ver docs/operations.md.
 #
 # Base escolhida por medicao, com trivy em 2026-10-29, da imagem final:
@@ -23,8 +25,8 @@
 # Compatibilidade verificada antes da troca: todas as dependencias nativas
 # (psycopg[binary], cryptography, Pillow, bcrypt, uvloop, httptools, grpcio,
 # pydantic-core) publicam wheel musllinux para amd64 e arm64; nada e compilado.
-# python:3.12-alpine
-FROM python@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8 AS builder
+# python:3.12.16-alpine3.24
+FROM python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -38,12 +40,16 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 
 # ---
-# python:3.12-alpine
-FROM python@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8 AS runtime
+# python:3.12.16-alpine3.24
+FROM python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
+
+# A base fixada por digest envelhece entre as revisoes: o upgrade traz as
+# correcoes ja publicadas no Alpine 3.24 (krb5, sqlite, busybox e openssl).
+RUN apk upgrade --no-cache
 
 RUN addgroup -S app && adduser -S -G app -H -D app
 
