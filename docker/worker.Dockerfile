@@ -23,8 +23,8 @@
 # Compatibilidade verificada antes da troca: todas as dependencias nativas
 # (psycopg[binary], cryptography, Pillow, bcrypt, uvloop, httptools, grpcio,
 # pydantic-core) publicam wheel musllinux para amd64 e arm64; nada e compilado.
-# python:3.12-alpine
-FROM python@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8 AS builder
+# python:3.12.16-alpine3.24
+FROM python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -38,8 +38,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 
 # ---
-# python:3.12-alpine
-FROM python@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8 AS runtime
+# python:3.12.16-alpine3.24
+FROM python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
